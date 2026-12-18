@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital Sekreterim | İşletmeler için WhatsApp randevu asistanı</title>
+<meta name="description" content="WhatsApp'a gelen mesajları 7/24 yanıtlayan, randevuları kendisi yazan ve hatırlatan yapay zekâ asistanı. Kuaförden kliniğe her işletme için.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E7490'/%3E%3Cpath d='M18 20h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H30l-8 7v-7h-4a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z' fill='%23fff'/%3E%3Cpath d='M25 31l5 5 9-10' stroke='%230E7490' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --petrol:#0E7490;--petrol-dark:#0B5D74;--petrol-darker:#083F4F;
+  --petrol-soft:#E6F4F7;--petrol-line:#C9E6EC;
+  --coral:#F97316;--coral-dark:#EA580C;
+  --ink:#0F2A33;--muted:#4E6670;--line:#E3ECEF;--bg:#FFFFFF;--bg-soft:#F6FAFB;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--petrol);margin-bottom:12px}
+.lead{font-size:18px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;padding:14px 22px;border-radius:12px;transition:transform .15s,background .15s,box-shadow .15s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 6px 18px rgba(249,115,22,.28)}
+.btn-primary:hover{background:var(--coral-dark)}
+.btn-ghost{background:#fff;color:var(--petrol-dark);border:1.5px solid var(--petrol-line)}
+.btn-ghost:hover{background:var(--petrol-soft)}
+.btn-petrol{background:var(--petrol);color:#fff}
+.btn-petrol:hover{background:var(--petrol-dark)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--petrol-darker)}
+.brand svg{width:36px;height:36px;flex:none}
+.brand span b{color:var(--petrol)}
+.nav-links{display:flex;gap:28px;font-size:15px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--petrol)}
+.nav .btn{padding:10px 16px;font-size:15px}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--petrol-soft) 0%,#fff 100%);padding:64px 0 72px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--petrol-line);color:var(--petrol-dark);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--coral);display:inline-block}
+.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:850;color:var(--petrol-darker)}
+.hero h1 em{font-style:normal;color:var(--petrol)}
+.hero .lead{margin:20px 0 30px;max-width:540px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{margin-top:18px;font-size:14px;color:var(--muted)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:40px 0 56px}}
+
+/* phone mockup */
+.phone{width:300px;max-width:100%;margin:0 auto;background:#0F2A33;border-radius:40px;padding:12px;box-shadow:0 30px 60px rgba(8,63,79,.25)}
+.screen{background:#EFEAE2;border-radius:30px;overflow:hidden}
+.chat-head{background:var(--petrol-dark);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 16px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--petrol);display:grid;place-items:center;font-weight:800;font-size:14px}
+.chat-head b{font-size:15px;display:block}
+.chat-head small{font-size:12px;opacity:.85}
+.chat{padding:14px 12px 18px;display:flex;flex-direction:column;gap:8px;min-height:380px}
+.msg{max-width:82%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg small{display:block;text-align:right;font-size:10.5px;color:#7a8a8f;margin-top:2px}
+.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.out{background:#D7F0F4;align-self:flex-end;border-top-right-radius:4px}
+.slots{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.slot{background:#fff;border:1px solid var(--petrol-line);color:var(--petrol-dark);font-weight:700;font-size:12.5px;padding:4px 9px;border-radius:8px}
+.slot.on{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+.tag{align-self:center;background:#fff;color:var(--petrol-dark);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--petrol-line)}
+
+/* trust strip */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px 0}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--petrol-darker)}
+.trust-item svg{width:22px;height:22px;flex:none;color:var(--petrol)}
+@media(max-width:860px){.trust-row{grid-template-columns:1fr 1fr;gap:14px 12px}.trust-item{font-size:13.5px}}
+
+section{padding:84px 0}
+.section-head{max-width:680px;margin-bottom:44px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* problem */
+.problem{background:var(--bg-soft)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card h3{font-size:19px;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:15.5px}
+.icon{width:46px;height:46px;border-radius:12px;background:var(--petrol-soft);color:var(--petrol);display:grid;place-items:center}
+.icon svg{width:24px;height:24px}
+@media(max-width:860px){.cards3{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--petrol);color:#fff;font-weight:800;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15.5px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* features */
+.features{background:var(--petrol-darker);color:#fff}
+.features .eyebrow{color:#7DD3E3}
+.features .lead{color:#B9D9E0}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px}
+.feat .icon{background:rgba(125,211,227,.15);color:#7DD3E3}
+.feat h3{font-size:18px;margin:14px 0 6px}
+.feat p{color:#B9D9E0;font-size:15px}
+.soon{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.04em;background:rgba(249,115,22,.18);color:#FDBA74;padding:2px 8px;border-radius:999px;vertical-align:middle}
+@media(max-width:860px){.feat-grid{grid-template-columns:1fr}}
+
+/* sectors */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:#fff;border:1px solid var(--petrol-line);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;color:var(--petrol-darker)}
+
+/* pricing */
+.pricing{background:var(--bg-soft)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--petrol);box-shadow:0 20px 40px rgba(14,116,144,.14);position:relative}
+.plan.best::before{content:"Önerilen";position:absolute;top:-13px;left:30px;background:var(--petrol);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:20px}
+.plan .for{color:var(--muted);font-size:14.5px;margin:4px 0 18px}
+.price{font-size:42px;font-weight:850;letter-spacing:-.03em;color:var(--petrol-darker)}
+.price small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;margin:22px 0 26px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:15px}
+.plan li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--petrol-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='%230E7490' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.plan .btn{width:100%}
+.price-notes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:30px;color:var(--muted);font-size:15px}
+.price-notes b{color:var(--petrol-darker)}
+.founder{margin:28px auto 0;max-width:760px;background:#FFF4EC;border:1px solid #FED7AA;color:#7C2D12;border-radius:16px;padding:16px 20px;text-align:center;font-weight:600;font-size:15.5px}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+details{border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:12px;background:#fff}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:16.5px;padding:16px 28px 16px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:12px;font-size:24px;font-weight:500;color:var(--petrol)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 18px;font-size:15.5px}
+
+/* cta + contact */
+.cta{background:linear-gradient(135deg,var(--petrol) 0%,var(--petrol-darker) 100%);color:#fff;border-radius:28px;padding:52px 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.cta h2{color:#fff}
+.cta p{color:#CFE8EE;margin-top:12px;font-size:17px}
+.contact-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:22px;display:grid;gap:14px}
+.contact-box a,.contact-box div{display:flex;align-items:center;gap:12px;font-weight:600}
+.contact-box svg{width:20px;height:20px;flex:none;color:#7DD3E3}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:36px 24px}}
+
+/* footer */
+footer{background:#071F27;color:#9FBAC2;padding:56px 0 30px;font-size:14.5px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer .brand{color:#fff;margin-bottom:12px}
+footer .brand span b{color:#7DD3E3}
+footer h4{color:#fff;font-size:15px;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.legal-line{border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Dijital Sekreterim ana sayfa">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0E7490"/><path d="M18 20h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H30l-8 7v-7h-4a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z" fill="#fff"/><path d="M25 31l5 5 9-10" stroke="#0E7490" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="16" r="6" fill="#F97316"/></svg>
+      <span>dijital<b>sekreterim</b></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#nasil-calisir">Nasıl çalışır</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#fiyatlar">Fiyatlar</a>
+      <a href="#sss">SSS</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn btn-petrol" href="https://wa.me/905309302972?text=Merhaba%2C%20Dijital%20Sekreterim%20erken%20eri%C5%9Fim%20listesine%20kat%C4%B1lmak%20istiyorum." target="_blank" rel="noopener">Erken erişim</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><i></i> Ocak 2027'de açılıyor · İlk 20 işletmeye ömür boyu %30 indirim</span>
+      <h1>Müşterileriniz yazar, <em>sekreteriniz</em> cevaplar.</h1>
+      <p class="lead">WhatsApp'a gelen mesajları gece gündüz yanıtlayan, randevuları kendisi takvime yazan ve müşterilerinize hatırlatan yapay zekâ asistanı. Siz işinize odaklanın, telefon sizi beklemesin.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/905309302972?text=Merhaba%2C%20Dijital%20Sekreterim%20erken%20eri%C5%9Fim%20listesine%20kat%C4%B1lmak%20istiyorum." target="_blank" rel="noopener">Erken erişime katıl</a>
+        <a class="btn btn-ghost" href="#nasil-calisir">Nasıl çalışır?</a>
+      </div>
+      <p class="hero-note">Aylık 399 TL'den başlayan paketler · 3 gün ücretsiz deneme · Kart bilgisi istenmez</p>
+    </div>
+    <div aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="chat-head">
+            <div class="avatar">LK</div>
+            <div><b>Lale Kuaför</b><small>çevrimiçi</small></div>
+          </div>
+          <div class="chat">
+            <span class="tag">Bugün 23:47</span>
+            <div class="msg in">Merhaba, cumartesi saç kesimi için yer var mı? Fiyat ne kadar?<small>23:47</small></div>
+            <div class="msg out">Merhaba! Saç kesimi 450 TL. Cumartesi şu saatler boş:
+              <div class="slots"><span class="slot">11:00</span><span class="slot on">13:30</span><span class="slot">16:00</span></div>
+              <small>23:47</small></div>
+            <div class="msg in">13:30 olsun, adım Elif Yılmaz.<small>23:48</small></div>
+            <div class="msg out">Harika Elif Hanım, randevunuz cumartesi 13:30'a alındı. Bir gün önce size hatırlatacağım. 🌸<small>23:48</small></div>
+            <span class="tag">✓ Takvime eklendi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap trust-row">
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Meta'nın resmi WhatsApp Business Platformu</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Numaranız ve telefonunuz sizde kalır</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>KVKK'ya uygun veri işleme</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Türkçe ve hızlı destek</div>
+  </div>
+</div>
+
+<section class="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Neden gerekli?</span>
+      <h2>Cevapsız kalan her mesaj, kaçan bir müşteri.</h2>
+      <p class="lead" style="margin-top:14px">Müşteriniz yazdığında hemen cevap alamazsa, aynı soruyu başka bir işletmeye sorar. Dijital Sekreterim bu boşluğu kapatır.</p>
+    </div>
+    <div class="cards3">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+        <h3>Gece gelen mesajlar beklemez</h3>
+        <p>Mesai bittikten sonra gelen randevu talepleri sabaha kalmaz. Asistan 7/24 cevaplar, boş saatleri sunar.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Aynı sorulara saatler gitmez</h3>
+        <p>"Fiyat ne?", "Yarın yer var mı?", "Adresiniz nerede?" Bu soruları asistan sizin bilgilerinizle cevaplar.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg></div>
+        <h3>Boş koltuk azalır</h3>
+        <p>Randevudan bir gün önce otomatik hatırlatma gider. Unutulan randevular ve son dakika boşlukları azalır.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nasil-calisir">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Nasıl çalışır?</span>
+      <h2>Üç adımda kurulur, teknik bilgi gerekmez.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Numaranızı bağlayın</h3>
+        <p>"Meta ile bağlan" butonuyla kendi WhatsApp Business numaranızı birkaç dakikada bağlarsınız. Telefonunuzdaki uygulama çalışmaya devam eder.</p>
+      </div>
+      <div class="step">
+        <h3>İşletmenizi anlatın</h3>
+        <p>Hizmetlerinizi, fiyatlarınızı, çalışma saatlerinizi ve nasıl konuşulmasını istediğinizi panelden girersiniz.</p>
+      </div>
+      <div class="step">
+        <h3>Asistan devreye girer</h3>
+        <p>Gelen mesajlara sizin bilgilerinizle cevap verir, randevu alır, hatırlatır. Siz istediğiniz an sohbeti devralırsınız.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="ozellikler">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Özellikler</span>
+      <h2>Bir sekreterin yaptığı işi, hiç yorulmadan yapar.</h2>
+      <p class="lead" style="margin-top:14px">Sadece cevap vermez; randevuyu yazar, hatırlatır ve hangi müşterinin ne istediğini sizin için düzenler.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+        <h3>Akıllı randevu sistemi</h3>
+        <p>Hizmet sürelerine göre boş saatleri bulur, çakışma yapmaz, randevuyu takvime işler ve onay mesajı gönderir.</p>
+      </div>
+      <div class="feat">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <h3>Otomatik hatırlatmalar</h3>
+        <p>Randevudan önce müşterinize hatırlatma gider; iptal ya da erteleme isteğini de asistan karşılar.</p>
+      </div>
+      <div class="feat">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <h3>Sohbet paneli</h3>
+        <p>Tüm konuşmaları tek ekranda görürsünüz. Siz yazmaya başlayınca asistan kenara çekilir.</p>
+      </div>
+      <div class="feat">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div>
+        <h3>Fotoğraf ve ses anlar</h3>
+        <p>Müşterinin gönderdiği fotoğrafı görür, sesli mesajı dinleyip ne istendiğini anlar.</p>
+      </div>
+      <div class="feat">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 5 2.2 5 5"/></svg></div>
+        <h3>Çoklu çalışan takvimi</h3>
+        <p>Her ustanın ya da doktorun kendi takvimi olur; müşteri isterse belirli bir çalışanı seçer.</p>
+      </div>
+      <div class="feat">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
+        <h3>Takip senaryoları <span class="soon">Yakında</span></h3>
+        <p>Fiyat sorup karar vermeyen müşteriye nazik bir hatırlatma; yarıda kalan konuşmalar kaybolmaz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sektorler">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Kimler için?</span>
+      <h2>Randevuyla çalışan her işletme için.</h2>
+      <p class="lead" style="margin-top:14px">Asistan, her işletmenin kendi hizmetlerini ve fiyatlarını öğrenir; sizin işinize göre konuşur.</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Kuaför ve berber</span>
+      <span class="chip">Güzellik salonu</span>
+      <span class="chip">Tırnak ve kirpik stüdyosu</span>
+      <span class="chip">Diş kliniği ve muayenehane</span>
+      <span class="chip">Diyetisyen ve psikolog</span>
+      <span class="chip">Fizyoterapi</span>
+      <span class="chip">Veteriner ve pet kuaför</span>
+      <span class="chip">Spor, pilates ve yoga</span>
+      <span class="chip">Dövme stüdyosu</span>
+      <span class="chip">Oto servis ve yıkama</span>
+      <span class="chip">Kurs ve özel ders</span>
+      <span class="chip">Fotoğraf stüdyosu</span>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="fiyatlar">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Fiyatlar</span>
+      <h2>Bir sekreterin maaşından çok daha az.</h2>
+      <p class="lead" style="margin-top:14px">Taahhüt yok, istediğiniz zaman iptal edebilirsiniz. Fiyatlara KDV dahil değildir.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Başlangıç</h3>
+        <p class="for">Tek kişilik işletmeler için</p>
+        <div class="price">399 TL <small>/ ay + KDV</small></div>
+        <ul>
+          <li>1 WhatsApp numarası</li>
+          <li>Ayda 1.000 yanıt</li>
+          <li>Randevu sistemi ve hatırlatmalar</li>
+          <li>Sohbet paneli</li>
+          <li>E-posta ve WhatsApp destek</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/905309302972?text=Merhaba%2C%20Ba%C5%9Flang%C4%B1%C3%A7%20paketi%20i%C3%A7in%20erken%20eri%C5%9Fim%20istiyorum." target="_blank" rel="noopener">Erken erişime katıl</a>
+      </div>
+      <div class="plan best">
+        <h3>Profesyonel</h3>
+        <p class="for">Çalışanı olan salon ve klinikler için</p>
+        <div class="price">899 TL <small>/ ay + KDV</small></div>
+        <ul>
+          <li>1 WhatsApp numarası</li>
+          <li>Ayda 3.000 yanıt</li>
+          <li>Başlangıç paketindeki her şey</li>
+          <li>Fotoğraf ve sesli mesaj anlama</li>
+          <li>Çoklu çalışan takvimi</li>
+          <li>Google Takvim bağlantısı</li>
+        </ul>
+        <a class="btn btn-primary" href="https://wa.me/905309302972?text=Merhaba%2C%20Profesyonel%20paket%20i%C3%A7in%20erken%20eri%C5%9Fim%20istiyorum." target="_blank" rel="noopener">Erken erişime katıl</a>
+      </div>
+      <div class="plan">
+        <h3>İşletme</h3>
+        <p class="for">Birden fazla numara ve şube için</p>
+        <div class="price">1.899 TL <small>/ ay + KDV</small></div>
+        <ul>
+          <li>3 WhatsApp numarasına kadar</li>
+          <li>Ayda 10.000 yanıt</li>
+          <li>Profesyonel paketteki her şey</li>
+          <li>Ortak takvim, çoklu şube</li>
+          <li>Öncelikli destek</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/905309302972?text=Merhaba%2C%20%C4%B0%C5%9Fletme%20paketi%20i%C3%A7in%20erken%20eri%C5%9Fim%20istiyorum." target="_blank" rel="noopener">Erken erişime katıl</a>
+      </div>
+    </div>
+    <div class="price-notes">
+      <span>✓ <b>3 gün ücretsiz deneme</b>, kart bilgisi istenmez</span>
+      <span>✓ Yıllık ödemede <b>2 ay bedava</b></span>
+      <span>✓ İstediğiniz zaman iptal</span>
+    </div>
+    <div class="founder">🎁 Kurucu müşteri fırsatı: Açılışta katılan ilk 20 işletmeye ömür boyu %30 indirim.</div>
+  </div>
+</section>
+
+<section id="sss">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Sık sorulan sorular</span>
+      <h2>Aklınıza takılanlar</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Telefonumdaki WhatsApp çalışmaya devam eder mi?</summary>
+        <p>Evet. Numaranızı Meta'nın resmi bağlantı yöntemiyle bağlıyoruz; telefonunuzdaki WhatsApp Business uygulamasından mesajları görmeye ve yazmaya devam edersiniz. Normal WhatsApp kullanıyorsanız, kurulumdan önce ücretsiz WhatsApp Business uygulamasına geçmeniz yeterli.</p>
+      </details>
+      <details>
+        <summary>Numaram kapanır mı, yasal mı?</summary>
+        <p>Dijital Sekreterim, Meta'nın resmi WhatsApp Business Platformu üzerinde çalışır. QR kodla bağlanan resmi olmayan yöntemleri kullanmıyoruz; bu yöntemler numaraların kapatılmasına yol açabiliyor.</p>
+      </details>
+      <details>
+        <summary>Asistan yanlış bilgi verirse ne olur?</summary>
+        <p>Asistan yalnızca sizin panelden girdiğiniz bilgilerle konuşur. Bilmediği bir konu sorulursa uydurmak yerine size haber verir. Tüm konuşmaları panelden görebilir, istediğiniz an sohbeti devralabilirsiniz.</p>
+      </details>
+      <details>
+        <summary>Ücretsiz deneme nasıl işliyor?</summary>
+        <p>Hesabınızı açıp numaranızı bağladıktan sonra 3 gün boyunca tüm özellikleri ücretsiz kullanırsınız. Deneme için kart bilgisi istemiyoruz; devam etmek isterseniz paketinizi seçip ödemeyi yaparsınız.</p>
+      </details>
+      <details>
+        <summary>Aboneliğimi nasıl iptal ederim?</summary>
+        <p>Panelinizden tek tıkla iptal edebilirsiniz. İptal ettiğinizde aboneliğiniz o dönemin sonuna kadar devam eder, bir sonraki dönem için ödeme alınmaz. Taahhüt veya cayma bedeli yoktur.</p>
+      </details>
+      <details>
+        <summary>Müşterilerimin verileri güvende mi?</summary>
+        <p>Veriler şifreli bağlantı üzerinden taşınır ve Avrupa Birliği'ndeki sunucularda saklanır. Kişisel veriler KVKK'ya uygun şekilde işlenir; ayrıntılar için KVKK Aydınlatma Metni ve Gizlilik Politikası sayfalarımıza bakabilirsiniz.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Açılışta ilk sizin işletmeniz olsun.</h2>
+        <p>Erken erişim listesine katılın; açılışta ilk kurulanlar arasında olun ve kurucu müşteri indiriminden yararlanın.</p>
+        <div style="margin-top:24px"><a class="btn btn-primary" href="https://wa.me/905309302972?text=Merhaba%2C%20Dijital%20Sekreterim%20erken%20eri%C5%9Fim%20listesine%20kat%C4%B1lmak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yazın</a></div>
+      </div>
+      <div class="contact-box">
+        <a href="tel:+905309302972"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0530 930 29 72</a>
+        <a href="mailto:destek@dijitalsekreterim.com.tr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>destek@dijitalsekreterim.com.tr</a>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Merkez / Kütahya</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0E7490"/><path d="M18 20h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H30l-8 7v-7h-4a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z" fill="#fff"/><path d="M25 31l5 5 9-10" stroke="#0E7490" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="16" r="6" fill="#F97316"/></svg>
+          <span>dijital<b>sekreterim</b></span>
+        </a>
+        <p>İşletmeler için WhatsApp randevu asistanı.</p>
+        <p style="margin-top:14px">Nurullah Çelik<br>Fatih Mah. Mehmet Akif Ersoy Cad. No:24 İç Kapı No:5 Merkez/Kütahya<br>30 Ağustos Vergi Dairesi · VKN 2391206154</p>
+      </div>
+      <div>
+        <h4>Ürün</h4>
+        <ul>
+          <li><a href="#nasil-calisir">Nasıl çalışır</a></li>
+          <li><a href="#ozellikler">Özellikler</a></li>
+          <li><a href="#fiyatlar">Fiyatlar</a></li>
+          <li><a href="#sss">Sık sorulan sorular</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Yasal</h4>
+        <ul>
+          <li><a href="kvkk.html">KVKK Aydınlatma Metni</a></li>
+          <li><a href="gizlilik.html">Gizlilik ve Çerez Politikası</a></li>
+          <li><a href="kullanim-kosullari.html">Kullanım Koşulları</a></li>
+          <li><a href="mesafeli-satis.html">Mesafeli Satış Sözleşmesi</a></li>
+          <li><a href="iptal-iade.html">İptal ve İade Koşulları</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-line">
+      <span>© 2026 Dijital Sekreterim · Nurullah Çelik</span>
+      <span>WhatsApp, Meta Platforms, Inc.'in ticari markasıdır. Dijital Sekreterim, Meta ile bağlantılı değildir.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
