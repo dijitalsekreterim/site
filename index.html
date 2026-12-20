@@ -44,6 +44,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .nav-links{display:flex;gap:28px;font-size:15px;font-weight:600;color:var(--muted)}
 .nav-links a:hover{color:var(--petrol)}
 .nav .btn{padding:10px 16px;font-size:15px}
+.nav-actions{display:flex;align-items:center;gap:18px}
+.nav-login{font-size:15px;font-weight:700;color:var(--petrol-dark)}
+.nav-login:hover{color:var(--petrol)}
+@media(max-width:420px){.nav-actions{gap:10px}.nav .btn{padding:8px 12px;font-size:14px}.nav-login{font-size:14px}}
 @media(max-width:860px){.nav-links{display:none}}
 
 /* hero */
@@ -279,7 +283,10 @@ footer a:hover{color:#fff}
       <a href="#sss">SSS</a>
       <a href="#iletisim">İletişim</a>
     </nav>
-    <a class="btn btn-petrol" href="https://wa.me/905309302972?text=Merhaba%2C%20Dijital%20Sekreterim%20erken%20eri%C5%9Fim%20listesine%20kat%C4%B1lmak%20istiyorum." target="_blank" rel="noopener">Erken erişim</a>
+    <div class="nav-actions">
+      <a class="nav-login" href="https://api.dijitalsekreterim.com.tr/panel/giris">Giriş yap</a>
+      <a class="btn btn-petrol" href="https://api.dijitalsekreterim.com.tr/panel/kayit">Ücretsiz dene</a>
+    </div>
   </div>
 </header>
 
@@ -293,7 +300,7 @@ footer a:hover{color:#fff}
       <div class="for-line"><span class="rot" aria-label="Kuaförünüz, kliniğiniz ve salonunuz için"><span class="on">Kuaförünüz</span><span>Diş kliniğiniz</span><span>Güzellik salonunuz</span><span>Veteriner kliniğiniz</span><span>Pilates stüdyonuz</span><span>Oto servisiniz</span></span> için 7/24 çalışır.</div>
       <p class="lead">WhatsApp'a gelen mesajları gece gündüz yanıtlayan, randevuları kendisi takvime yazan ve müşterilerinize hatırlatan yapay zekâ asistanı. Siz işinize odaklanın, telefon sizi beklemesin.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://wa.me/905309302972?text=Merhaba%2C%20Dijital%20Sekreterim%20erken%20eri%C5%9Fim%20listesine%20kat%C4%B1lmak%20istiyorum." target="_blank" rel="noopener">Erken erişime katıl</a>
+        <a class="btn btn-primary" href="https://api.dijitalsekreterim.com.tr/panel/kayit">3 gün ücretsiz dene</a>
         <a class="btn btn-ghost" href="#nasil-calisir">Nasıl çalışır?</a>
       </div>
       <p class="hero-note">Aylık 399 TL'den başlayan paketler · 3 gün ücretsiz deneme · Kart bilgisi istenmez</p>
@@ -460,7 +467,7 @@ footer a:hover{color:#fff}
           <li>Sohbet paneli</li>
           <li>E-posta ve WhatsApp destek</li>
         </ul>
-        <a class="btn btn-ghost" href="https://wa.me/905309302972?text=Merhaba%2C%20Ba%C5%9Flang%C4%B1%C3%A7%20paketi%20i%C3%A7in%20erken%20eri%C5%9Fim%20istiyorum." target="_blank" rel="noopener">Erken erişime katıl</a>
+        <a class="btn btn-ghost" href="https://api.dijitalsekreterim.com.tr/panel/kayit?paket=baslangic">Ücretsiz dene</a>
       </div>
       <div class="plan best reveal d2">
         <h3>Profesyonel</h3>
@@ -474,7 +481,7 @@ footer a:hover{color:#fff}
           <li>Çoklu çalışan takvimi</li>
           <li>Google Takvim bağlantısı</li>
         </ul>
-        <a class="btn btn-primary" href="https://wa.me/905309302972?text=Merhaba%2C%20Profesyonel%20paket%20i%C3%A7in%20erken%20eri%C5%9Fim%20istiyorum." target="_blank" rel="noopener">Erken erişime katıl</a>
+        <a class="btn btn-primary" href="https://api.dijitalsekreterim.com.tr/panel/kayit?paket=profesyonel">Ücretsiz dene</a>
       </div>
       <div class="plan reveal d2">
         <h3>İşletme</h3>
@@ -487,7 +494,7 @@ footer a:hover{color:#fff}
           <li>Ortak takvim, çoklu şube</li>
           <li>Öncelikli destek</li>
         </ul>
-        <a class="btn btn-ghost" href="https://wa.me/905309302972?text=Merhaba%2C%20%C4%B0%C5%9Fletme%20paketi%20i%C3%A7in%20erken%20eri%C5%9Fim%20istiyorum." target="_blank" rel="noopener">Erken erişime katıl</a>
+        <a class="btn btn-ghost" href="https://api.dijitalsekreterim.com.tr/panel/kayit?paket=isletme">Ücretsiz dene</a>
       </div>
     </div>
     <div class="price-notes">
@@ -540,7 +547,7 @@ footer a:hover{color:#fff}
       <div>
         <h2>Açılışta ilk sizin işletmeniz olsun.</h2>
         <p>Erken erişim listesine katılın; açılışta ilk kurulanlar arasında olun ve kurucu müşteri indiriminden yararlanın.</p>
-        <div style="margin-top:24px"><a class="btn btn-primary" href="https://wa.me/905309302972?text=Merhaba%2C%20Dijital%20Sekreterim%20erken%20eri%C5%9Fim%20listesine%20kat%C4%B1lmak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yazın</a></div>
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary" href="https://api.dijitalsekreterim.com.tr/panel/kayit">Ücretsiz dene</a><a class="btn btn-ghost" href="https://wa.me/905309302972?text=Merhaba%2C%20Dijital%20Sekreterim%20erken%20eri%C5%9Fim%20listesine%20kat%C4%B1lmak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yazın</a></div>
       </div>
       <div class="contact-box">
         <a href="tel:+905309302972"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0530 930 29 72</a>
