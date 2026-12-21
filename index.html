@@ -9,6 +9,17 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dijital Sekreterim">
+<meta property="og:title" content="Dijital Sekreterim | İşletmeler için WhatsApp randevu asistanı">
+<meta property="og:description" content="WhatsApp'a gelen randevu mesajlarını 7/24 yanıtlar, randevuyu takvime yazar ve hatırlatır.">
+<meta property="og:url" content="https://dijitalsekreterim.com.tr/">
+<meta property="og:image" content="https://dijitalsekreterim.com.tr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E7490">
 <style>
 :root{
   --petrol:#0E7490;--petrol-dark:#0B5D74;--petrol-darker:#083F4F;
@@ -266,6 +277,81 @@ footer a:hover{color:#fff}
   .steps-line::after{transition:none;transform:scaleX(1)}
   .fcard{transition:none}
 }
+
+/* ---- Takvi (maskot): pozlar yalnızca transform/opacity, hareket azaltmada durağan ---- */
+.takvi{display:inline-block;flex:none;overflow:visible;vertical-align:middle}
+.takvi *{transform-box:fill-box}
+.takvi .tk-body{transform-origin:center bottom}
+.takvi .tk-eyes{transform-origin:center}
+.takvi .tk-arm{transform-box:view-box;transform-origin:0 0;transition:transform .35s ease}
+.takvi .tk-smile,.takvi .tk-dots,.takvi .tk-check,.takvi .tk-thumb,.takvi .tk-confetti{opacity:0}
+.takvi .tk-check{transform-origin:left center}
+.takvi--idle .tk-body{animation:tk-float 3s ease-in-out infinite}
+.takvi .tk-eyes{animation:tk-blink 4s infinite}
+.takvi .tk-light{animation:tk-pulse 2s ease-in-out infinite}
+.takvi--point-left .tk-arm-l{transform:rotate(90deg)}
+.takvi--point-right .tk-arm-r{transform:rotate(-90deg)}
+.takvi--point-up .tk-arm-r{transform:rotate(-160deg)}
+.takvi--point-down .tk-arm-r{transform:rotate(-35deg)}
+.takvi--point-left .tk-body,.takvi--point-right .tk-body,.takvi--point-up .tk-body,.takvi--point-down .tk-body{animation:tk-nod 1.6s ease-in-out infinite}
+.takvi--wave .tk-arm-r{animation:tk-wave 1.2s ease-in-out infinite}
+.takvi--thumbs-up .tk-arm-r{transform:rotate(-150deg)}
+.takvi--thumbs-up .tk-thumb{opacity:1}
+.takvi--thumbs-up .tk-body{animation:tk-hop .6s ease-out 1}
+.takvi--check .tk-arm-r{animation:tk-write .9s ease-in-out 1 both}
+.takvi--check .tk-check{animation:tk-pop .5s ease-out .5s 1 both}
+.takvi--thumbs-up .tk-check,.takvi--celebrate .tk-check{opacity:1}
+.takvi--smile .tk-mouth,.takvi--thumbs-up .tk-mouth,.takvi--check .tk-mouth,.takvi--celebrate .tk-mouth,.takvi--wave .tk-mouth{opacity:0}
+.takvi--smile .tk-smile,.takvi--thumbs-up .tk-smile,.takvi--check .tk-smile,.takvi--celebrate .tk-smile,.takvi--wave .tk-smile{opacity:1}
+.takvi--thinking .tk-dots{opacity:1}
+.takvi--thinking .tk-dots circle{animation:tk-dot 1.2s ease-in-out infinite}
+.takvi--thinking .tk-dots circle:nth-child(2){animation-delay:.2s}.takvi--thinking .tk-dots circle:nth-child(3){animation-delay:.4s}
+.takvi--thinking .tk-eyes{transform:translateY(-3px)}
+.takvi--thinking .tk-arm-r{transform:rotate(-200deg)}
+.takvi--celebrate .tk-arm-l{transform:rotate(150deg)}.takvi--celebrate .tk-arm-r{transform:rotate(-150deg)}
+.takvi--celebrate .tk-body{animation:tk-hop .7s ease-out 2}
+.takvi--celebrate .tk-confetti{opacity:1}
+.takvi--celebrate .tk-c{animation:tk-conf 1.4s ease-out both}
+.takvi--celebrate .tk-c2,.takvi--celebrate .tk-c5{animation-delay:.15s}.takvi--celebrate .tk-c3,.takvi--celebrate .tk-c6{animation-delay:.3s}
+@keyframes tk-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes tk-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes tk-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes tk-nod{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+@keyframes tk-wave{0%,100%{transform:rotate(-140deg)}50%{transform:rotate(-170deg)}}
+@keyframes tk-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+@keyframes tk-write{0%{transform:rotate(-30deg)}50%{transform:rotate(-60deg)}100%{transform:rotate(-45deg)}}
+@keyframes tk-pop{0%{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes tk-dot{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes tk-conf{0%{opacity:0;transform:translateY(16px)}20%{opacity:1}100%{opacity:0;transform:translateY(-14px) rotate(160deg)}}
+@keyframes tk-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.takvi *{animation:none!important;transition:none!important}.takvi--check .tk-check{opacity:1}.takvi--celebrate .tk-confetti{opacity:0}}
+.brand .takvi{width:40px;height:40px}
+.hero-hi{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.hero-hi .takvi{width:72px;height:72px}
+.hi-say{background:#fff;border:1px solid var(--petrol-line);border-radius:16px 16px 16px 4px;padding:8px 14px;font-size:15px;color:var(--petrol-darker);max-width:330px;box-shadow:0 6px 16px rgba(8,63,79,.08)}
+.steps-takvi{position:absolute;top:0;left:0;width:72px;height:72px;z-index:2;transform:translate(var(--tx,0),var(--ty,-60px));transition:transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.steps-takvi .takvi{width:72px;height:72px}
+.step.tk-on{border-color:var(--petrol);box-shadow:0 14px 30px rgba(14,116,144,.14)}
+.cta-takvi{float:right;margin:-8px 0 0 12px}
+.cta-takvi .takvi{width:84px;height:84px}
+.calc{max-width:760px;margin:30px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.calc h3{font-size:19px;margin-bottom:12px;color:var(--petrol-darker)}
+.calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.calc label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:var(--muted)}
+.calc input{font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--petrol-line);border-radius:10px;min-height:44px;color:var(--ink)}
+.calc input:focus{outline:2px solid var(--petrol);border-color:var(--petrol)}
+.calc-out{margin-top:14px;font-size:18px;font-weight:700;color:var(--petrol-darker)}
+.calc-out output{color:var(--coral-dark);font-size:24px}
+.calc-note{font-size:13.5px;color:var(--muted);margin-top:4px}
+@media(max-width:640px){.calc-grid{grid-template-columns:1fr}}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:999px;background:#11803F;color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 22px rgba(17,128,63,.35)}
+.wa-float:hover{background:#0E6B34}
+.wa-float:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media(max-width:420px){.wa-float span{display:none}.wa-float{padding:12px}}
+.paybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px}
+.pay-lock{display:inline-flex;align-items:center;gap:6px;color:#CFE8EE;font-weight:600;margin-right:4px}
+.pay-card{border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#CFE8EE}
+@media (prefers-reduced-motion:reduce){.steps-takvi{transition:none}}
 </style>
 </head>
 <body>
@@ -273,7 +359,7 @@ footer a:hover{color:#fff}
 <header>
   <div class="wrap nav">
     <a href="#" class="brand" aria-label="Dijital Sekreterim ana sayfa">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0E7490"/><path d="M15 23a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H29l-7 6v-6h-2a5 5 0 0 1-5-5z" fill="#FFFFFF"/><path d="M15 23a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v3H15z" fill="#F97316"/><rect x="22" y="13" width="4" height="9" rx="2" fill="#FFFFFF"/><rect x="38" y="13" width="4" height="9" rx="2" fill="#FFFFFF"/><g fill="#0E7490" fill-opacity=".35"><circle cx="23.5" cy="32" r="2.4"/><circle cx="32" cy="32" r="2.4"/><circle cx="40.5" cy="32" r="2.4"/><circle cx="23.5" cy="39" r="2.4"/><circle cx="32" cy="39" r="2.4"/></g><path d="M37.6 39l2 2 3.6-4" stroke="#0E7490" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="takvi takvi--idle" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="tk-body"><path d="M60 22V9" stroke="#0E7490" stroke-width="3" stroke-linecap="round"/><circle class="tk-light" cx="60" cy="7" r="4.5" fill="#F97316"/><path d="M34 22H86Q102 22 102 38V76Q102 92 86 92H54L34 106L38 92H34Q18 92 18 76V38Q18 22 34 22Z" fill="#fff" stroke="#0E7490" stroke-width="4" stroke-linejoin="round"/><path d="M34 24H86Q100 24 100 38V42H20V38Q20 24 34 24Z" fill="#0E7490"/><rect x="38" y="16" width="6" height="14" rx="3" fill="#F97316"/><rect x="76" y="16" width="6" height="14" rx="3" fill="#F97316"/><g class="tk-eyes"><ellipse cx="46" cy="60" rx="8" ry="9.5" fill="#12343B"/><ellipse cx="74" cy="60" rx="8" ry="9.5" fill="#12343B"/><circle cx="49" cy="56" r="2.6" fill="#fff"/><circle cx="77" cy="56" r="2.6" fill="#fff"/></g><circle cx="34" cy="74" r="4" fill="#F97316" opacity=".35"/><circle cx="86" cy="74" r="4" fill="#F97316" opacity=".35"/><path class="tk-mouth" d="M54 76Q60 80 66 76" fill="none" stroke="#12343B" stroke-width="3" stroke-linecap="round"/></g></svg>
       <span>dijital<b>sekreterim</b></span>
     </a>
     <nav class="nav-links">
@@ -281,7 +367,8 @@ footer a:hover{color:#fff}
       <a href="#ozellikler">Özellikler</a>
       <a href="#fiyatlar">Fiyatlar</a>
       <a href="#sss">SSS</a>
-      <a href="#iletisim">İletişim</a>
+      <a href="hakkimizda.html">Hakkımızda</a>
+      <a href="iletisim.html">İletişim</a>
     </nav>
     <div class="nav-actions">
       <a class="nav-login" href="https://api.dijitalsekreterim.com.tr/panel/giris">Giriş yap</a>
@@ -295,6 +382,7 @@ footer a:hover{color:#fff}
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap hero-grid">
     <div>
+      <div class="hero-hi"><svg class="takvi takvi--wave takvi--eller" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="tk-body"><path d="M60 22V9" stroke="#0E7490" stroke-width="3" stroke-linecap="round"/><circle class="tk-light" cx="60" cy="7" r="4.5" fill="#F97316"/><path d="M34 22H86Q102 22 102 38V76Q102 92 86 92H54L34 106L38 92H34Q18 92 18 76V38Q18 22 34 22Z" fill="#fff" stroke="#0E7490" stroke-width="4" stroke-linejoin="round"/><path d="M34 24H86Q100 24 100 38V42H20V38Q20 24 34 24Z" fill="#0E7490"/><rect x="38" y="16" width="6" height="14" rx="3" fill="#F97316"/><rect x="76" y="16" width="6" height="14" rx="3" fill="#F97316"/><g class="tk-eyes"><ellipse cx="46" cy="60" rx="8" ry="9.5" fill="#12343B"/><ellipse cx="74" cy="60" rx="8" ry="9.5" fill="#12343B"/><circle cx="49" cy="56" r="2.6" fill="#fff"/><circle cx="77" cy="56" r="2.6" fill="#fff"/></g><circle cx="34" cy="74" r="4" fill="#F97316" opacity=".35"/><circle cx="86" cy="74" r="4" fill="#F97316" opacity=".35"/><path class="tk-mouth" d="M54 76Q60 80 66 76" fill="none" stroke="#12343B" stroke-width="3" stroke-linecap="round"/><path class="tk-smile" opacity="0" d="M50 74Q60 86 70 74Z" fill="#12343B"/><g class="tk-dots" opacity="0"><circle cx="96" cy="14" r="3" fill="#0E7490"/><circle cx="105" cy="8" r="3" fill="#0E7490"/><circle cx="114" cy="3" r="3" fill="#0E7490"/></g><path class="tk-check" opacity="0" d="M98 96L105 103L117 88" fill="none" stroke="#0E7490" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(19 66)"><g class="tk-arm tk-arm-l"><path d="M0 0V17" stroke="#0E7490" stroke-width="5" stroke-linecap="round"/><circle cy="21" r="5.5" fill="#fff" stroke="#0E7490" stroke-width="3"/></g></g><g transform="translate(101 66)"><g class="tk-arm tk-arm-r"><path d="M0 0V17" stroke="#0E7490" stroke-width="5" stroke-linecap="round"/><circle cy="21" r="5.5" fill="#fff" stroke="#0E7490" stroke-width="3"/><path class="tk-thumb" opacity="0" d="M0 21V29" stroke="#0E7490" stroke-width="4" stroke-linecap="round"/></g></g></g><g class="tk-confetti" opacity="0"><rect class="tk-c tk-c1" x="30" y="18" width="5" height="5" rx="1" fill="#F97316"/><rect class="tk-c tk-c2" x="52" y="8" width="5" height="5" rx="1" fill="#0E7490"/><rect class="tk-c tk-c3" x="72" y="12" width="5" height="5" rx="1" fill="#FACC15"/><rect class="tk-c tk-c4" x="92" y="20" width="5" height="5" rx="1" fill="#F97316"/><rect class="tk-c tk-c5" x="16" y="40" width="5" height="5" rx="1" fill="#FACC15"/><rect class="tk-c tk-c6" x="104" y="44" width="5" height="5" rx="1" fill="#0E7490"/></g></svg><p class="hi-say"><b id="selam">Merhaba!</b> Ben Takvi, randevularınızı ben ayarlarım.</p></div>
       <span class="badge"><i></i> 3 gün ücretsiz deneyin · İlk 20 işletmeye ömür boyu %30 indirim</span>
       <h1><span class="w" style="animation-delay:.05s">Müşterileriniz</span> <span class="w" style="animation-delay:.18s">yazar,</span> <em class="w" style="animation-delay:.31s">sekreteriniz</em> <span class="w" style="animation-delay:.44s">cevaplar.</span></h1>
       <div class="for-line"><span class="rot" aria-label="Kuaförünüz, kliniğiniz ve salonunuz için"><span class="on">Kuaförünüz</span><span>Diş kliniğiniz</span><span>Güzellik salonunuz</span><span>Veteriner kliniğiniz</span><span>Pilates stüdyonuz</span><span>Oto servisiniz</span></span> için 7/24 çalışır.</div>
@@ -308,22 +396,22 @@ footer a:hover{color:#fff}
     <div aria-hidden="true">
       <div class="stage">
       <div class="fcard live"><i></i> 7/24 açık</div>
-      <div class="fcard notif"><div class="ic">🔔</div><div><b>Yeni randevu</b>Elif Yılmaz · Cmt 13:30</div></div>
-      <div class="fcard cal"><div class="ic">📅</div><div><b>Hatırlatma planlandı</b>Cuma 13:30 · otomatik</div></div>
+      <div class="fcard notif"><div class="ic">🔔</div><div><b>Yeni randevu</b>Elif Yılmaz · Yarın 13:30</div></div>
+      <div class="fcard cal"><div class="ic">📅</div><div><b>Hatırlatma planlandı</b>otomatik</div></div>
       <div class="phone">
         <div class="screen">
           <div class="chat-head">
-            <div class="avatar">LK</div>
-            <div><b>Lale Kuaför</b><small>çevrimiçi</small></div>
+            <div class="avatar">ÖK</div>
+            <div><b>Örnek Kuaför</b><small>çevrimiçi</small></div>
           </div>
           <div class="chat">
             <span class="tag">Bugün 23:47</span>
-            <div class="msg in">Merhaba, cumartesi saç kesimi için yer var mı? Fiyat ne kadar?<small>23:47</small></div>
-            <div class="msg out">Merhaba! Saç kesimi 450 TL. Cumartesi şu saatler boş:
+            <div class="msg in">Yarın saç kesimi için yer var mı?<small>23:47</small></div>
+            <div class="msg out">Merhaba! Yarın şu saatler boş, birini seçin:
               <div class="slots"><span class="slot">11:00</span><span class="slot on">13:30</span><span class="slot">16:00</span></div>
               <small>23:47 <span class="ticks">✓✓</span></small></div>
             <div class="msg in">13:30 olsun, adım Elif Yılmaz.<small>23:48</small></div>
-            <div class="msg out">Harika Elif Hanım, randevunuz cumartesi 13:30'a alındı. Bir gün önce size hatırlatacağım. 🌸<small>23:48 <span class="ticks">✓✓</span></small></div>
+            <div class="msg out">Harika Elif Hanım, randevunuz yarın 13:30'a alındı. Randevudan önce size hatırlatacağım. 🌸<small>23:48 <span class="ticks">✓✓</span></small></div>
             <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
             <span class="tag">✓ Takvime eklendi</span>
           </div>
@@ -338,7 +426,7 @@ footer a:hover{color:#fff}
   <div class="wrap trust-row">
     <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Meta'nın resmi WhatsApp Business Platformu</div>
     <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Numaranız ve telefonunuz sizde kalır</div>
-    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>KVKK'ya uygun veri işleme</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>KVKK'ya uyum için çalışıyoruz</div>
     <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Türkçe ve hızlı destek</div>
   </div>
 </div>
@@ -378,6 +466,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="steps">
       <div class="steps-line reveal"></div>
+      <div class="steps-takvi" aria-hidden="true"><svg class="takvi takvi--point-down takvi--eller" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="tk-body"><path d="M60 22V9" stroke="#0E7490" stroke-width="3" stroke-linecap="round"/><circle class="tk-light" cx="60" cy="7" r="4.5" fill="#F97316"/><path d="M34 22H86Q102 22 102 38V76Q102 92 86 92H54L34 106L38 92H34Q18 92 18 76V38Q18 22 34 22Z" fill="#fff" stroke="#0E7490" stroke-width="4" stroke-linejoin="round"/><path d="M34 24H86Q100 24 100 38V42H20V38Q20 24 34 24Z" fill="#0E7490"/><rect x="38" y="16" width="6" height="14" rx="3" fill="#F97316"/><rect x="76" y="16" width="6" height="14" rx="3" fill="#F97316"/><g class="tk-eyes"><ellipse cx="46" cy="60" rx="8" ry="9.5" fill="#12343B"/><ellipse cx="74" cy="60" rx="8" ry="9.5" fill="#12343B"/><circle cx="49" cy="56" r="2.6" fill="#fff"/><circle cx="77" cy="56" r="2.6" fill="#fff"/></g><circle cx="34" cy="74" r="4" fill="#F97316" opacity=".35"/><circle cx="86" cy="74" r="4" fill="#F97316" opacity=".35"/><path class="tk-mouth" d="M54 76Q60 80 66 76" fill="none" stroke="#12343B" stroke-width="3" stroke-linecap="round"/><path class="tk-smile" opacity="0" d="M50 74Q60 86 70 74Z" fill="#12343B"/><g class="tk-dots" opacity="0"><circle cx="96" cy="14" r="3" fill="#0E7490"/><circle cx="105" cy="8" r="3" fill="#0E7490"/><circle cx="114" cy="3" r="3" fill="#0E7490"/></g><path class="tk-check" opacity="0" d="M98 96L105 103L117 88" fill="none" stroke="#0E7490" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(19 66)"><g class="tk-arm tk-arm-l"><path d="M0 0V17" stroke="#0E7490" stroke-width="5" stroke-linecap="round"/><circle cy="21" r="5.5" fill="#fff" stroke="#0E7490" stroke-width="3"/></g></g><g transform="translate(101 66)"><g class="tk-arm tk-arm-r"><path d="M0 0V17" stroke="#0E7490" stroke-width="5" stroke-linecap="round"/><circle cy="21" r="5.5" fill="#fff" stroke="#0E7490" stroke-width="3"/><path class="tk-thumb" opacity="0" d="M0 21V29" stroke="#0E7490" stroke-width="4" stroke-linecap="round"/></g></g></g><g class="tk-confetti" opacity="0"><rect class="tk-c tk-c1" x="30" y="18" width="5" height="5" rx="1" fill="#F97316"/><rect class="tk-c tk-c2" x="52" y="8" width="5" height="5" rx="1" fill="#0E7490"/><rect class="tk-c tk-c3" x="72" y="12" width="5" height="5" rx="1" fill="#FACC15"/><rect class="tk-c tk-c4" x="92" y="20" width="5" height="5" rx="1" fill="#F97316"/><rect class="tk-c tk-c5" x="16" y="40" width="5" height="5" rx="1" fill="#FACC15"/><rect class="tk-c tk-c6" x="104" y="44" width="5" height="5" rx="1" fill="#0E7490"/></g></svg></div>
       <div class="step reveal d1">
         <h3>Numaranızı bağlayın</h3>
         <p>"Meta ile bağlan" butonuyla kendi WhatsApp Business numaranızı birkaç dakikada bağlarsınız. Telefonunuzdaki uygulama çalışmaya devam eder.</p>
@@ -502,7 +591,34 @@ footer a:hover{color:#fff}
       <span>✓ Yıllık ödemede <b>2 ay bedava</b></span>
       <span>✓ İstediğiniz zaman iptal</span>
     </div>
+    <form class="calc reveal" id="hesap" aria-labelledby="calc-h">
+      <h3 id="calc-h">Ayda kaç randevu kaçırıyorsunuz?</h3>
+      <div class="calc-grid">
+        <label>Günde gelen mesaj<input type="number" id="c-mesaj" min="0" max="1000" value="20" inputmode="numeric"></label>
+        <label>Cevapsız kalan oran (%)<input type="number" id="c-oran" min="0" max="100" value="20" inputmode="numeric"></label>
+        <label>Ortalama hizmet ücreti (TL)<input type="number" id="c-ucret" min="0" max="100000" value="400" inputmode="numeric"></label>
+      </div>
+      <p class="calc-out">Tahmini aylık kayıp: <output id="c-sonuc" for="c-mesaj c-oran c-ucret">20.800 TL</output></p>
+      <p class="calc-note">Bu bir tahmindir: ayda 26 iş günü ve cevapsız kalan mesajların yarısının randevuya dönüşeceği varsayılır. Gerçek rakam işletmenize göre değişir.</p>
+    </form>
     <div class="founder reveal">🎁 Kurucu müşteri fırsatı: İlk 20 işletmeye ömür boyu %30 indirim.</div>
+  </div>
+</section>
+
+<!--
+  Müşteri yorumları ve "X işletme kullanıyor" bölümü: GERÇEK yorum ve izin olmadan açmayın.
+  Açmak için: aşağıdaki section etiketindeki hidden özelliğini kaldırın, sayıyı ve yorumları gerçek
+  verilerle doldurun (işletmenin yazılı izniyle). Uydurma yorum Tüketici Kanunu'na aykırıdır.
+  Örnek kart:
+  <figure class="quote"><blockquote>Yorum metni</blockquote><figcaption>Ad Soyad · İşletme, şehir</figcaption></figure>
+-->
+<section id="yorumlar" class="quotes" hidden>
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Kullananlar</span>
+      <h2><span data-isletme-sayisi></span> işletme kullanıyor</h2>
+    </div>
+    <div class="quote-grid"></div>
   </div>
 </section>
 
@@ -531,11 +647,11 @@ footer a:hover{color:#fff}
       </details>
       <details>
         <summary>Aboneliğimi nasıl iptal ederim?</summary>
-        <p>info@dijitalsekreterim.com.tr adresine e-posta ya da WhatsApp hattımıza mesaj göndermeniz yeterli; talebiniz en geç 1 iş günü içinde işlenir. İptal ettiğinizde aboneliğiniz o dönemin sonuna kadar devam eder, bir sonraki dönem için ödeme alınmaz. Taahhüt veya cayma bedeli yoktur.</p>
+        <p>info@dijitalsekreterim.com.tr adresine e-posta ya da WhatsApp hattımıza mesaj göndermeniz yeterli; talebiniz en geç 1 iş günü içinde işlenir. İptal ettiğinizde aboneliğiniz o dönemin sonuna kadar devam eder, bir sonraki dönem için ödeme alınmaz. Taahhüt veya cayma bedeli yoktur. Panelden iptal düğmesi yakında eklenecek.</p>
       </details>
       <details>
         <summary>Müşterilerimin verileri güvende mi?</summary>
-        <p>Veriler şifreli bağlantı üzerinden taşınır ve Avrupa Birliği'ndeki sunucularda saklanır. Kişisel veriler KVKK'ya uygun şekilde işlenir; ayrıntılar için KVKK Aydınlatma Metni ve Gizlilik Politikası sayfalarımıza bakabilirsiniz.</p>
+        <p>Veriler şifreli bağlantı üzerinden taşınır ve Avrupa Birliği'ndeki sunucularda saklanır. KVKK'ya uyum için çalışıyoruz; verileri nasıl işlediğimizi anlatan <a href="kvkk.html">KVKK Aydınlatma Metni</a> ve <a href="gizlilik.html">Gizlilik Politikası</a> sayfalarımıza bakabilirsiniz.</p>
       </details>
     </div>
   </div>
@@ -545,6 +661,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="cta reveal">
       <div>
+        <div class="cta-takvi" aria-hidden="true"><svg class="takvi takvi--thumbs-up takvi--eller" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="tk-body"><path d="M60 22V9" stroke="#0E7490" stroke-width="3" stroke-linecap="round"/><circle class="tk-light" cx="60" cy="7" r="4.5" fill="#F97316"/><path d="M34 22H86Q102 22 102 38V76Q102 92 86 92H54L34 106L38 92H34Q18 92 18 76V38Q18 22 34 22Z" fill="#fff" stroke="#0E7490" stroke-width="4" stroke-linejoin="round"/><path d="M34 24H86Q100 24 100 38V42H20V38Q20 24 34 24Z" fill="#0E7490"/><rect x="38" y="16" width="6" height="14" rx="3" fill="#F97316"/><rect x="76" y="16" width="6" height="14" rx="3" fill="#F97316"/><g class="tk-eyes"><ellipse cx="46" cy="60" rx="8" ry="9.5" fill="#12343B"/><ellipse cx="74" cy="60" rx="8" ry="9.5" fill="#12343B"/><circle cx="49" cy="56" r="2.6" fill="#fff"/><circle cx="77" cy="56" r="2.6" fill="#fff"/></g><circle cx="34" cy="74" r="4" fill="#F97316" opacity=".35"/><circle cx="86" cy="74" r="4" fill="#F97316" opacity=".35"/><path class="tk-mouth" d="M54 76Q60 80 66 76" fill="none" stroke="#12343B" stroke-width="3" stroke-linecap="round"/><path class="tk-smile" opacity="0" d="M50 74Q60 86 70 74Z" fill="#12343B"/><g class="tk-dots" opacity="0"><circle cx="96" cy="14" r="3" fill="#0E7490"/><circle cx="105" cy="8" r="3" fill="#0E7490"/><circle cx="114" cy="3" r="3" fill="#0E7490"/></g><path class="tk-check" opacity="0" d="M98 96L105 103L117 88" fill="none" stroke="#0E7490" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(19 66)"><g class="tk-arm tk-arm-l"><path d="M0 0V17" stroke="#0E7490" stroke-width="5" stroke-linecap="round"/><circle cy="21" r="5.5" fill="#fff" stroke="#0E7490" stroke-width="3"/></g></g><g transform="translate(101 66)"><g class="tk-arm tk-arm-r"><path d="M0 0V17" stroke="#0E7490" stroke-width="5" stroke-linecap="round"/><circle cy="21" r="5.5" fill="#fff" stroke="#0E7490" stroke-width="3"/><path class="tk-thumb" opacity="0" d="M0 21V29" stroke="#0E7490" stroke-width="4" stroke-linecap="round"/></g></g></g><g class="tk-confetti" opacity="0"><rect class="tk-c tk-c1" x="30" y="18" width="5" height="5" rx="1" fill="#F97316"/><rect class="tk-c tk-c2" x="52" y="8" width="5" height="5" rx="1" fill="#0E7490"/><rect class="tk-c tk-c3" x="72" y="12" width="5" height="5" rx="1" fill="#FACC15"/><rect class="tk-c tk-c4" x="92" y="20" width="5" height="5" rx="1" fill="#F97316"/><rect class="tk-c tk-c5" x="16" y="40" width="5" height="5" rx="1" fill="#FACC15"/><rect class="tk-c tk-c6" x="104" y="44" width="5" height="5" rx="1" fill="#0E7490"/></g></svg></div>
         <h2>İlk 20 işletmeden biri olun.</h2>
         <p>3 gün ücretsiz deneyin; kurulumu birlikte yapalım ve kurucu müşteri indiriminden ömür boyu yararlanın.</p>
         <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary" href="https://api.dijitalsekreterim.com.tr/panel/kayit">Ücretsiz dene</a><a class="btn btn-ghost" href="https://wa.me/905309302972?text=Merhaba%2C%20Dijital%20Sekreterim%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yazın</a></div>
@@ -559,12 +676,14 @@ footer a:hover{color:#fff}
 </section>
 </main>
 
+<a class="wa-float" href="https://wa.me/905309302972?text=Merhaba%2C%20Dijital%20Sekreterim%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>WhatsApp'tan sor</span></a>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
         <a href="#" class="brand">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0E7490"/><path d="M15 23a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H29l-7 6v-6h-2a5 5 0 0 1-5-5z" fill="#FFFFFF"/><path d="M15 23a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v3H15z" fill="#F97316"/><rect x="22" y="13" width="4" height="9" rx="2" fill="#FFFFFF"/><rect x="38" y="13" width="4" height="9" rx="2" fill="#FFFFFF"/><g fill="#0E7490" fill-opacity=".35"><circle cx="23.5" cy="32" r="2.4"/><circle cx="32" cy="32" r="2.4"/><circle cx="40.5" cy="32" r="2.4"/><circle cx="23.5" cy="39" r="2.4"/><circle cx="32" cy="39" r="2.4"/></g><path d="M37.6 39l2 2 3.6-4" stroke="#0E7490" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="takvi takvi--idle" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="tk-body"><path d="M60 22V9" stroke="#0E7490" stroke-width="3" stroke-linecap="round"/><circle class="tk-light" cx="60" cy="7" r="4.5" fill="#F97316"/><path d="M34 22H86Q102 22 102 38V76Q102 92 86 92H54L34 106L38 92H34Q18 92 18 76V38Q18 22 34 22Z" fill="#fff" stroke="#0E7490" stroke-width="4" stroke-linejoin="round"/><path d="M34 24H86Q100 24 100 38V42H20V38Q20 24 34 24Z" fill="#0E7490"/><rect x="38" y="16" width="6" height="14" rx="3" fill="#F97316"/><rect x="76" y="16" width="6" height="14" rx="3" fill="#F97316"/><g class="tk-eyes"><ellipse cx="46" cy="60" rx="8" ry="9.5" fill="#12343B"/><ellipse cx="74" cy="60" rx="8" ry="9.5" fill="#12343B"/><circle cx="49" cy="56" r="2.6" fill="#fff"/><circle cx="77" cy="56" r="2.6" fill="#fff"/></g><circle cx="34" cy="74" r="4" fill="#F97316" opacity=".35"/><circle cx="86" cy="74" r="4" fill="#F97316" opacity=".35"/><path class="tk-mouth" d="M54 76Q60 80 66 76" fill="none" stroke="#12343B" stroke-width="3" stroke-linecap="round"/></g></svg>
           <span>dijital<b>sekreterim</b></span>
         </a>
         <p>İşletmeler için WhatsApp randevu asistanı.</p>
@@ -592,6 +711,11 @@ footer a:hover{color:#fff}
           <li><a href="iptal-iade.html">İptal ve İade Koşulları</a></li>
         </ul>
       </div>
+    </div>
+    <!-- Güvenli ödeme bandı: nötr yazı rozetleri. PayTR hesabı açılınca PayTR'nin verdiği resmi logo bandıyla değiştirin. -->
+    <div class="paybar" aria-label="Güvenli ödeme">
+      <span class="pay-lock"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Güvenli ödeme</span>
+      <span class="pay-card">VISA</span><span class="pay-card">Mastercard</span><span class="pay-card">TROY</span>
     </div>
     <div class="legal-line">
       <span>© 2026 Dijital Sekreterim · Nurullah Çelik</span>
@@ -643,11 +767,12 @@ footer a:hover{color:#fff}
     later(function(){ var c = document.querySelector('.fcard.cal'); if (c) c.classList.add('show'); }, t + 850);
     later(play, t + 7000);
   }
-  var started = false;
+  // Ekranda değilken durur, görününce baştan oynar (pil ve işlemci için)
   var phone = document.querySelector('.phone');
+  function stop(){ timers.forEach(clearTimeout); timers = []; }
   if ('IntersectionObserver' in window){
-    new IntersectionObserver(function(en, obs){
-      if (en[0].isIntersecting && !started){ started = true; play(); obs.disconnect(); }
+    new IntersectionObserver(function(en){
+      if (en[0].isIntersecting) { if (!timers.length) play(); } else stop();
     }, {threshold: 0.3}).observe(phone);
   } else { play(); }
 })();
@@ -697,6 +822,45 @@ footer a:hover{color:#fff}
     });
   });
   if (btns.length){ placePill(btns[0]); window.addEventListener('resize', function(){ placePill(document.querySelector('.billing button.on')); }); }
+})();
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // İstanbul saatine göre selam: 05–11 Günaydın, 11–18 İyi günler, 18–05 İyi akşamlar
+  try {
+    var h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
+    var s = document.getElementById('selam');
+    if (s && !isNaN(h)) s.textContent = h >= 5 && h < 11 ? 'Günaydın!' : h >= 11 && h < 18 ? 'İyi günler!' : 'İyi akşamlar!';
+  } catch (e) {}
+  // Adımlar: Takvi görünen adımın üstüne geçip onu gösterir
+  var tk = document.querySelector('.steps-takvi');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('#nasil-calisir .step'));
+  function moveTo(st){
+    if (!tk || !st) return;
+    steps.forEach(function(x){ x.classList.toggle('tk-on', x === st); });
+    tk.style.setProperty('--tx', (st.offsetLeft + st.offsetWidth - 84) + 'px');
+    tk.style.setProperty('--ty', (st.offsetTop - 56) + 'px');
+  }
+  if (tk && steps.length){
+    moveTo(steps[0]);
+    if ('IntersectionObserver' in window && !reduce){
+      var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting) moveTo(e.target); }); }, { threshold: 0.6 });
+      steps.forEach(function(st){ io.observe(st); });
+    }
+    window.addEventListener('resize', function(){ var on = document.querySelector('.step.tk-on'); moveTo(on || steps[0]); });
+  }
+  // Kayıp hesaplayıcı (tahmin)
+  var f = document.getElementById('hesap');
+  if (f){
+    var num = function(id, max){ var v = Number(document.getElementById(id).value); return isFinite(v) ? Math.min(Math.max(v, 0), max) : 0; };
+    var calc = function(){
+      var kayip = num('c-mesaj', 1000) * 26 * (num('c-oran', 100) / 100) * 0.5 * num('c-ucret', 100000);
+      document.getElementById('c-sonuc').textContent = Math.round(kayip).toLocaleString('tr-TR') + ' TL';
+    };
+    f.addEventListener('input', calc); f.addEventListener('submit', function(e){ e.preventDefault(); }); calc();
+  }
 })();
 </script>
 </body>
