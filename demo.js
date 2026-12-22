@@ -49,6 +49,59 @@
     instagram: '@ornekkuafor (örnek)'
   };
 
+  // ---- Sektör sayfaları (/berber, /guzellik-merkezi): telefonun data-sektor değerine göre örnek işletme değişir.
+  // Burada yazılmayan alanlar yukarıdaki kuaför örneğinden gelir; null olan konu demoda hiç cevaplanmaz.
+  var SEKTOR = {
+    berber: {
+      ad: 'Örnek Berber', slogan: 'Usta eller, rahat koltuk',
+      saatler: { 0: ['10:00', '16:00'], 1: ['09:00', '21:00'], 2: ['09:00', '21:00'], 3: ['09:00', '21:00'], 4: ['09:00', '21:00'], 5: ['09:00', '21:00'], 6: ['09:00', '21:00'] },
+      saatlerMetni: 'Pazartesi–Cumartesi 09:00–21:00, Pazar 10:00–16:00.',
+      ogleArasi: 'Öğle arası vermiyoruz, gün boyu randevu alıyoruz.',
+      hizmetler: [
+        { ad: 'Saç kesimi', dk: 30, fiyat: '350 TL' },
+        { ad: 'Sakal tıraşı', dk: 20, fiyat: '200 TL' },
+        { ad: 'Saç + sakal', dk: 45, fiyat: '500 TL' },
+        { ad: 'Çocuk tıraşı', dk: 20, fiyat: '250 TL' }
+      ],
+      ekip: [{ ad: 'Mehmet Usta', is: 'klasik kesim ve sakal' }, { ad: 'Can', is: 'fade ve çocuk tıraşı' }],
+      cocuk: 'Çocuk tıraşı yapıyoruz, 20 dakika sürüyor.',
+      kampanya: 'Hafta içi 12:00 öncesi sakal tıraşı %20 indirimli ✂️',
+      urunler: 'Sakal yağı, wax ve tıraş sonrası losyon satıyoruz.',
+      hijyen: 'Jilet tek kullanımlık; makas ve tarakları her müşteriden sonra dezenfekte ediyoruz.',
+      boyaSure: null, hediye: null, evcil: null,
+      instagram: '@ornekberber (örnek)'
+    },
+    guzellik: {
+      ad: 'Örnek Güzellik Merkezi', slogan: 'Bakım zamanı',
+      saatler: { 0: null, 1: ['10:00', '19:00'], 2: ['10:00', '19:00'], 3: ['10:00', '19:00'], 4: ['10:00', '19:00'], 5: ['10:00', '19:00'], 6: ['10:00', '18:00'] },
+      saatlerMetni: 'Hafta içi 10:00–19:00, Cumartesi 10:00–18:00, Pazar kapalı.',
+      ogleArasi: 'Öğle arası vermiyoruz.',
+      hizmetler: [
+        { ad: 'Lazer epilasyon (koltuk altı)', dk: 25, fiyat: '600 TL' },
+        { ad: 'Cilt bakımı', dk: 60, fiyat: '1.200 TL' },
+        { ad: 'Kaş ve kirpik', dk: 30, fiyat: '450 TL' },
+        { ad: 'Manikür', dk: 45, fiyat: '500 TL' }
+      ],
+      ekip: [{ ad: 'Selin', is: 'lazer' }, { ad: 'Derya', is: 'cilt bakımı' }, { ad: 'Gizem', is: 'manikür ve kaş-kirpik' }],
+      cocuk: null,
+      kampanya: '6 seanslık lazer paketinde 1 seans hediye 🎁',
+      urunler: 'Güneş kremi ve nemlendirici satıyoruz.',
+      hijyen: 'Her müşteriden sonra cihaz başlığını ve yatağı dezenfekte ediyor, tek kullanımlık örtü kullanıyoruz.',
+      boyaSure: null, evcil: null,
+      sadeceKadin: 'Merkezimiz yalnızca kadın müşterilerimize hizmet veriyor, anlayışınız için teşekkür ederiz.',
+      seans: 'Lazerde seans sayısı ve aralığı bölgeye göre değişir; ilk görüşmede uzmanımız sizinle birlikte planlar. Paketinizde kaç seans kaldığını buradan sorabilirsiniz.',
+      lazerOncesi: 'Randevudan önce ağda ve cımbız kullanmamanızı, jilet kullanabileceğinizi hatırlatmayla birlikte yazıyoruz. Size uygun olup olmadığını randevuda uzmanımızla konuşabilirsiniz.',
+      instagram: '@ornekguzellik (örnek)'
+    }
+  };
+  (function () {
+    var r = document.getElementById('demo');
+    var key = r && r.getAttribute('data-sektor');
+    if (!key || !SEKTOR.hasOwnProperty(key)) return;
+    var o = SEKTOR[key];
+    for (var k in o) if (o.hasOwnProperty(k)) BILGI[k] = o[k];
+  })();
+
   var GUN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
   var GUN_KISA = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
   var MAX = 200;
@@ -139,7 +192,7 @@
 
   // ---- Bilgi cevapları (yalnızca BILGI'den; uydurma yok)
   function hoursText() {
-    return 'Hafta içi 09:00–20:00, Cumartesi 09:00–18:00, Pazar kapalı. ' + BILGI.ogleArasi;
+    return (BILGI.saatlerMetni || 'Hafta içi 09:00–20:00, Cumartesi 09:00–18:00, Pazar kapalı.') + ' ' + BILGI.ogleArasi;
   }
   function openOn(off, seed) {
     var d = dayStart(off), h = BILGI.saatler[d.getDay()];
@@ -151,6 +204,9 @@
   var KONULAR = [
     { id: 'saat', w: ['acik', 'kapali', 'kacta', 'kaca kadar', 'calisma saat', 'saatleriniz', 'calisiyor', 'mesai', 'saat kac'],
       a: function (n) { var d = askedDay(n); return d == null ? hoursText() : openOn(d, n); }, cta: 'randevu' },
+    { id: 'sadeceKadin', w: ['erkek', 'bay musteri', 'erkekler'], a: function () { return BILGI.sadeceKadin; } },
+    { id: 'lazerOncesi', w: ['lazer once', 'lazerden once', 'lazer oncesi', 'agda', 'jilet', 'cimbiz'], a: function () { return BILGI.lazerOncesi; }, cta: 'randevu' },
+    { id: 'seans', w: ['kac seans', 'seans'], a: function () { return BILGI.seans; }, cta: 'randevu' },
     { id: 'iptalKural', w: ['iptal ucret', 'iptal kural', 'iptal edersem', 'iptal etsem', 'iptal politika', 'son dakika'], a: function () { return BILGI.iptal; } },
     { id: 'boyaSure', w: ['boya ne kadar sur', 'boya kac saat', 'boya suresi', 'boya kac dakika'], a: function () { return BILGI.boyaSure; }, cta: 'randevu' },
     { id: 'sure', w: ['ne kadar sur', 'kac dakika', 'suresi', 'kac dk'],
