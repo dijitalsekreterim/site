@@ -37,12 +37,14 @@ th{background:#F6FAFB}
 footer{background:#071F27;color:#9FBAC2;font-size:14px;padding:28px 0}
 footer a{color:#CFE8EE;margin-right:16px;text-decoration:none}
 footer p{color:#9FBAC2;font-size:13.5px;margin-top:12px}
+.top-links{display:flex;gap:16px;align-items:center;font-size:14.5px;font-weight:600}.top-links a{text-decoration:none}@media(max-width:480px){.top-links a:not(.back){display:none}}
+.paybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}.paybar span{border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#CFE8EE}.paybar .pay-lock{border:0;padding:0;font-weight:600}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0E7490"/><path d="M15 23a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H29l-7 6v-6h-2a5 5 0 0 1-5-5z" fill="#FFFFFF"/><path d="M15 23a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v3H15z" fill="#F97316"/><rect x="22" y="13" width="4" height="9" rx="2" fill="#FFFFFF"/><rect x="38" y="13" width="4" height="9" rx="2" fill="#FFFFFF"/><g fill="#0E7490" fill-opacity=".35"><circle cx="23.5" cy="32" r="2.4"/><circle cx="32" cy="32" r="2.4"/><circle cx="40.5" cy="32" r="2.4"/><circle cx="23.5" cy="39" r="2.4"/><circle cx="32" cy="39" r="2.4"/></g><path d="M37.6 39l2 2 3.6-4" stroke="#0E7490" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>dijital<b>sekreterim</b></span></a>
-<a class="back" href="index.html">← Ana sayfa</a>
+<a class="brand" href="index.html"><svg class="takvi takvi--idle" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="tk-body"><path d="M60 22V9" stroke="#0E7490" stroke-width="3" stroke-linecap="round"/><circle class="tk-light" cx="60" cy="7" r="4.5" fill="#F97316"/><path d="M34 22H86Q102 22 102 38V76Q102 92 86 92H54L34 106L38 92H34Q18 92 18 76V38Q18 22 34 22Z" fill="#fff" stroke="#0E7490" stroke-width="4" stroke-linejoin="round"/><path d="M34 24H86Q100 24 100 38V42H20V38Q20 24 34 24Z" fill="#0E7490"/><rect x="38" y="16" width="6" height="14" rx="3" fill="#F97316"/><rect x="76" y="16" width="6" height="14" rx="3" fill="#F97316"/><g class="tk-eyes"><ellipse cx="46" cy="60" rx="8" ry="9.5" fill="#12343B"/><ellipse cx="74" cy="60" rx="8" ry="9.5" fill="#12343B"/><circle cx="49" cy="56" r="2.6" fill="#fff"/><circle cx="77" cy="56" r="2.6" fill="#fff"/></g><circle cx="34" cy="74" r="4" fill="#F97316" opacity=".35"/><circle cx="86" cy="74" r="4" fill="#F97316" opacity=".35"/><path class="tk-mouth" d="M54 76Q60 80 66 76" fill="none" stroke="#12343B" stroke-width="3" stroke-linecap="round"/></g></svg><span>dijital<b>sekreterim</b></span></a>
+<nav class="top-links"><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a><a class="back" href="index.html">← Ana sayfa</a></nav>
 </div></header>
 <main><div class="wrap">
 <h1>Kullanım Koşulları</h1>
@@ -107,6 +109,8 @@ footer p{color:#9FBAC2;font-size:13.5px;margin-top:12px}
 </div></main>
 <footer><div class="wrap">
 <a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a><a href="kvkk.html">KVKK</a><a href="gizlilik.html">Gizlilik ve Çerezler</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a><a href="on-bilgilendirme.html">Ön Bilgilendirme</a><a href="mesafeli-satis.html">Mesafeli Satış</a><a href="iptal-iade.html">İptal ve İade</a>
+<!-- Güvenli ödeme bandı: nötr yazı rozetleri. PayTR hesabı açılınca PayTR'nin verdiği resmi logo bandıyla değiştirin. -->
+<div class="paybar" aria-label="Güvenli ödeme"><span class="pay-lock">🔒 Güvenli ödeme</span><span>VISA</span><span>Mastercard</span><span>TROY</span></div>
 <p>© 2026 Dijital Sekreterim · Nurullah Çelik · Fatih Mah. Mehmet Akif Ersoy Cad. No:24 İç Kapı No:5 Merkez/Kütahya<br>WhatsApp, Meta Platforms, Inc.'in ticari markasıdır. Dijital Sekreterim, Meta ile bağlantılı değildir.</p>
 </div></footer>
 </body>
