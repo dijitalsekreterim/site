@@ -408,6 +408,49 @@ footer a:hover{color:#fff}
 .pay-lock{display:inline-flex;align-items:center;gap:6px;color:#CFE8EE;font-weight:600;margin-right:4px}
 .pay-card{border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#CFE8EE}
 @media (prefers-reduced-motion:reduce){.steps-takvi{transition:none}}
+/* Neden WhatsApp, panel vitrini, sektör sayfaları ve rehber */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cmp-wrap{overflow-x:auto;margin-top:28px;-webkit-overflow-scrolling:touch}
+.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.cmp thead th{background:var(--bg-soft);font-size:14px;color:var(--muted)}
+.cmp tbody th{font-weight:600;color:var(--ink);width:24%}
+.cmp td{color:var(--muted)}
+.cmp .us{background:var(--petrol-soft);color:var(--petrol-darker);font-weight:600}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+#panel-vitrin{background:var(--bg-soft)}
+.vitrin-grid{display:grid;gap:32px;align-items:center}
+@media(min-width:880px){.vitrin-grid{grid-template-columns:1fr 1fr}}
+.vitrin{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px rgba(14,116,144,.08)}
+.v-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.v-label{width:100%;font-size:13px;font-weight:600;color:var(--muted)}
+.v-input{flex:1;min-width:0;border:1px solid var(--petrol-line);border-radius:10px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;white-space:nowrap;overflow:hidden}
+.v-type{display:inline-block;overflow:hidden;vertical-align:bottom;max-width:100%}
+.v-btn{background:var(--petrol);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px}
+.v-cal{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.v-row{display:flex;gap:10px;align-items:center;min-height:42px;border-bottom:1px solid var(--line)}
+.v-row span{width:46px;font-size:13px;color:var(--muted)}
+.v-row i{flex:1;font-style:normal}
+.v-new{background:var(--petrol-soft);border-left:4px solid var(--petrol);border-radius:8px;padding:8px 10px;font-size:14px;color:var(--petrol-darker)}
+.v-note{font-size:12px;color:var(--muted);margin-top:10px}
+.vitrin.run .v-type{width:0;animation:v-type 2.4s steps(var(--n)) .3s forwards}
+.vitrin.run .v-new{opacity:0;transform:translateY(6px);animation:v-in .5s ease 3s forwards}
+.vitrin.dur .v-type,.vitrin.dur .v-new{animation-play-state:paused}
+@keyframes v-type{to{width:calc(var(--n) * 1ch)}}
+@keyframes v-in{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vitrin.run .v-type,.vitrin.run .v-new{animation:none;width:auto;opacity:1;transform:none}}
+.cozum{margin-top:10px;color:var(--petrol-darker)}
+.cta-band{background:var(--petrol-soft);text-align:center}
+.other-sectors{margin-top:18px;font-size:15px;color:var(--muted)}
+.sektor-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.guide{padding-top:56px}
+.g-steps{list-style:none;padding:0;margin:28px 0;display:grid;gap:22px}
+.g-step{display:grid;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+@media(min-width:760px){.g-step{grid-template-columns:240px 1fr;align-items:center}}
+.g-ill svg{width:100%;height:auto;display:block}
+.g-no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--petrol);color:#fff;font-size:15px;margin-right:6px}
+.g-step h2{font-size:20px;margin:0 0 8px}
+.g-step code{background:var(--bg-soft);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -601,12 +644,51 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<!-- ana-bolumler:basla (araclar/sektor-sayfalari.js üretir) -->
+<section id="neden-whatsapp">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Neden WhatsApp?</span>
+      <h2>Müşteriniz zaten WhatsApp’ta.</h2>
+      <p class="lead" style="margin-top:14px">Yeni bir uygulama, üyelik ya da bağlantı yok. Müşteri her gün kullandığı yerden yazar.</p>
+    </div>
+    <div class="cmp-wrap"><table class="cmp">
+      <caption class="sr-only">Randevu alma yollarının karşılaştırması</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Telefonla / defterle</th><th scope="col">Bağlantı açılan online sistem</th><th scope="col" class="us">Dijital Sekreterim<br><small>WhatsApp içinde</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Müşteri uygulama indirir mi?</th><td>Hayır</td><td>Çoğu zaman üyelik ya da uygulama ister</td><td class="us">Hayır, WhatsApp yeterli</td></tr>
+        <tr><th scope="row">7/24 cevap</th><td>Mesai saatinde</td><td>Var ama soru cevaplamaz</td><td class="us">Var, sorulara da cevap verir</td></tr>
+        <tr><th scope="row">Hatırlatma kanalı</th><td>Siz ararsanız</td><td>E-posta ya da SMS</td><td class="us">WhatsApp, düğmeli</td></tr>
+        <tr><th scope="row">Kurulum süresi</th><td>Yok, ama her şey sizde</td><td>Sayfa, menü, ödeme ayarları</td><td class="us">Numarayı bağla, hizmetleri gir</td></tr>
+        <tr><th scope="row">Müşteri alışkanlığı</th><td>Aramayı sevmeyen çok</td><td>Bağlantıyı açmak gerekir</td><td class="us">Her gün kullandığı uygulama</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="panel-vitrin">
+  <div class="wrap vitrin-grid">
+    <div>
+      <span class="eyebrow">Panel özelliği</span>
+      <h2>Telefonla gelen randevuyu tek cümleyle yazın.</h2>
+      <p class="lead" style="margin-top:14px">İşletme panelinde tek bir kutu: söyleyin ya da yazın, kaydetmeden önce size gösterir. Bot aynı takvimi kullandığı için çakışma olmaz.</p>
+    </div>
+    <div class="vitrin" aria-label="Panel örneği: 'Ali yarın 15:00 saç kesimi' yazınca randevu takvime eklenir">
+      <div class="v-box"><span class="v-label">Tek cümleyle randevu</span><span class="v-input"><span class="v-type" style="--n:26">Ali yarın 15:00 saç kesimi</span></span><span class="v-btn">Ekle</span></div>
+      <div class="v-cal"><div class="v-row"><span>14:00</span><i></i></div><div class="v-row"><span>15:00</span><i class="v-new"><b>Ali</b> · saç kesimi</i></div><div class="v-row"><span>16:00</span><i></i></div></div>
+      <p class="v-note">Örnek görüntüdür; gerçek panelde de aynı şekilde çalışır.</p>
+    </div>
+  </div>
+</section>
+<!-- ana-bolumler:bitir -->
+
 <section id="sektorler">
   <div class="wrap">
     <div class="section-head center reveal">
       <span class="eyebrow">Kimler için?</span>
       <h2>Randevuyla çalışan her işletme için.</h2>
       <p class="lead" style="margin-top:14px">Asistan, her işletmenin kendi hizmetlerini ve fiyatlarını öğrenir; sizin işinize göre konuşur.</p>
+      <div class="sektor-links"><a class="btn btn-ghost" href="/kuafor/">Kuaförler için</a><a class="btn btn-ghost" href="/berber/">Berberler için</a><a class="btn btn-ghost" href="/guzellik-merkezi/">Güzellik merkezleri için</a></div>
     </div>
     <div class="reveal"><div class="marquee"><div class="track"><span class="chip">Kuaför ve berber</span><span class="chip">Güzellik salonu</span><span class="chip">Tırnak ve kirpik stüdyosu</span><span class="chip">Diş kliniği ve muayenehane</span><span class="chip">Diyetisyen ve psikolog</span><span class="chip">Fizyoterapi</span><span class="chip">Kuaför ve berber</span><span class="chip">Güzellik salonu</span><span class="chip">Tırnak ve kirpik stüdyosu</span><span class="chip">Diş kliniği ve muayenehane</span><span class="chip">Diyetisyen ve psikolog</span><span class="chip">Fizyoterapi</span><span class="chip">Kuaför ve berber</span><span class="chip">Güzellik salonu</span><span class="chip">Tırnak ve kirpik stüdyosu</span><span class="chip">Diş kliniği ve muayenehane</span><span class="chip">Diyetisyen ve psikolog</span><span class="chip">Fizyoterapi</span><span class="chip">Kuaför ve berber</span><span class="chip">Güzellik salonu</span><span class="chip">Tırnak ve kirpik stüdyosu</span><span class="chip">Diş kliniği ve muayenehane</span><span class="chip">Diyetisyen ve psikolog</span><span class="chip">Fizyoterapi</span></div></div><div class="marquee rev"><div class="track"><span class="chip">Veteriner ve pet kuaför</span><span class="chip">Spor, pilates ve yoga</span><span class="chip">Dövme stüdyosu</span><span class="chip">Oto servis ve yıkama</span><span class="chip">Kurs ve özel ders</span><span class="chip">Fotoğraf stüdyosu</span><span class="chip">Veteriner ve pet kuaför</span><span class="chip">Spor, pilates ve yoga</span><span class="chip">Dövme stüdyosu</span><span class="chip">Oto servis ve yıkama</span><span class="chip">Kurs ve özel ders</span><span class="chip">Fotoğraf stüdyosu</span><span class="chip">Veteriner ve pet kuaför</span><span class="chip">Spor, pilates ve yoga</span><span class="chip">Dövme stüdyosu</span><span class="chip">Oto servis ve yıkama</span><span class="chip">Kurs ve özel ders</span><span class="chip">Fotoğraf stüdyosu</span><span class="chip">Veteriner ve pet kuaför</span><span class="chip">Spor, pilates ve yoga</span><span class="chip">Dövme stüdyosu</span><span class="chip">Oto servis ve yıkama</span><span class="chip">Kurs ve özel ders</span><span class="chip">Fotoğraf stüdyosu</span></div></div></div>
   </div>
@@ -774,6 +856,10 @@ footer a:hover{color:#fff}
           <li><a href="#sss">Sık sorulan sorular</a></li>
           <li><a href="hakkimizda.html">Hakkımızda</a></li>
           <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="/kuafor/">Kuaförler için</a></li>
+          <li><a href="/berber/">Berberler için</a></li>
+          <li><a href="/guzellik-merkezi/">Güzellik merkezleri için</a></li>
+          <li><a href="/rehber/google-randevu-linki/">Google'a randevu linki ekleme</a></li>
         </ul>
       </div>
       <div>
@@ -899,6 +985,18 @@ footer a:hover{color:#fff}
     };
     f.addEventListener('input', calc); f.addEventListener('submit', function(e){ e.preventDefault(); }); calc();
   }
+})();
+</script>
+<script data-vitrin>
+// Panel vitrini: görününce bir kez oynar, ekran dışındayken durur; hareket azaltma açıksa son hali gösterilir
+(function(){
+  var v = document.querySelectorAll('.vitrin');
+  if (!v.length || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(en){ en.forEach(function(e){
+    if (e.isIntersecting) { e.target.classList.add('run'); e.target.classList.remove('dur'); }
+    else if (e.target.classList.contains('run')) e.target.classList.add('dur');
+  }); }, { threshold: 0.4 });
+  Array.prototype.forEach.call(v, function(x){ io.observe(x); });
 })();
 </script>
 <script src="demo.js" defer></script>
