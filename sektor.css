@@ -428,3 +428,10 @@ footer a:hover{color:#fff}
 .g-no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--petrol);color:#fff;font-size:15px;margin-right:6px}
 .g-step h2{font-size:20px;margin:0 0 8px}
 .g-step code{background:var(--bg-soft);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+/* Dar telefonlar: ızgara öğeleri içeriklerinden dar olabilsin (yoksa demo telefonun gönder düğmesi ve iletişim kutusu ekrandan taşar) */
+.hero-grid>*,.vitrin-grid>*,.cta>*{min-width:0}
+.wa-field{min-width:0}
+.nav-login,.nav .btn{white-space:nowrap}
+.contact-box a,.contact-box div{overflow-wrap:anywhere;min-width:0}
+@media(max-width:420px){.wa-head [aria-label="Görüntülü arama"]{display:none}.nav{gap:6px;padding:0 14px}.nav-actions{gap:8px}.nav .brand{gap:5px;font-size:15.5px}.nav .brand .takvi{width:32px;height:32px}.nav .btn{padding:10px;font-size:13px}.nav-login{font-size:13px}.contact-box{padding:18px 14px;font-size:14.5px}}
+@media(max-width:860px){.steps{margin-top:72px}}
